@@ -44,6 +44,12 @@ export async function createSessionFromUrl(url : string) {
     })()
 
     codeExchanges.set(params.code , exchange);
+
+    try {
+        return await exchange
+      } finally {
+        codeExchanges.delete(params.code)
+      }
     
 }
 
