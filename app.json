@@ -21,7 +21,7 @@
       "package": "com.hiabhikumar123.mobleetcode"
     },
     "web": {
-      "output": "static",
+      "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
