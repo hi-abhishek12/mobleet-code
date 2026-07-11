@@ -1,14 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import ProfilePicture from '@/components/ProfilePicture'
 
-const problems = () => {
+const profile = () => {
   return (
     <View>
-      <Text>problems</Text>
+      <Text style={{color : 'blue'}}>problems</Text>
+      <ProfilePicture/>
     </View>
   )
 }
 
-export default problems
+export default profile
 
 const styles = StyleSheet.create({})

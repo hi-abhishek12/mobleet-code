@@ -8,15 +8,20 @@ const clientOpts = {
   }
 
 export function getAuthClient(){
-    if(auth === null || auth === undefined){
-        auth = createClient(
-            process.env.EXPO_PUBLIC_SUPABASE_URL!,
-            process.env.EXPO_PUBLIC_SUPABASE_KEY!,
-            clientOpts
-        )
-    }
+ try {
+     if(auth === null || auth === undefined){
+         auth = createClient(
+             process.env.EXPO_PUBLIC_SUPABASE_URL!,
+             process.env.EXPO_PUBLIC_SUPABASE_KEY!,
+             clientOpts
+         )
+     }
+ 
+     return auth;
+ } catch (error) {
+    console.log('error in get auth client',error);
 
-    return auth;
+ }
 }
 
 export function getSupabaseAdmin() {
@@ -31,12 +36,16 @@ export function getSupabaseAdmin() {
     return admin;
   }
 
-export async function getUserFromUrl(request:Request) {
-    const token = request.headers.get('Authorization')?.replace('bearer' , "").trim();
+  export async function getUserFromUrl(request:Request) {
+    const token = request.headers
+    .get("Authorization")
+    ?.replace("Bearer ", "")
+    .trim();
 
     if(!token) return null;
 
-    const { data } = await getAuthClient().auth.getUser(token);
+    const {data}  = await getAuthClient().auth.getUser(token);
+    console.log(data);
 
-    return data.user ?? null;
-}
+    return data.user ?? null
+  }

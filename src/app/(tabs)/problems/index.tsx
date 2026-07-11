@@ -4,7 +4,7 @@ import React from 'react'
 const problemIndex = () => {
   return (
     <View>
-      <Text>index</Text>
+      <Text style={{color : 'red'}} >index</Text>
     </View>
   )
 }

@@ -1,9 +1,9 @@
 export const colors = {
-    lime: '#bdf06e',
+    lime: '#00d48a',
     peach: '#fdba74',
     mint: '#a5f3fc',
-    background: '#0a0a0c',
-    foreground: '#fafafa',
+    background: '#0d0d10',
+    foreground: '#f0f0f3',
     muted: '#9e9ea7',
     mutedDark: '#71717a',
     card: 'rgba(255, 255, 255, 0.04)',
